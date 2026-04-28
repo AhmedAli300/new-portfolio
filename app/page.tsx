@@ -1,65 +1,84 @@
-import Image from "next/image";
+"use client";
+
+import { motion } from "framer-motion";
+import { Navbar } from "@/components/navbar";
+import { AboutSection } from "@/components/about-section";
+import { ExperienceSection } from "@/components/experience-section";
+import { ProjectsSection } from "@/components/projects-section";
+import Link from "next/link";
+import { projects } from "@/data/projects";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <>
+      <Navbar />
+      <main className="relative overflow-x-hidden min-h-screen">
+        <div className="flex flex-col justify-center max-w-3xl mx-auto w-full px-6 pt-28 pb-16 relative z-10">
+          <motion.div
+            initial={{ opacity: 1, y: 0 }}
+            animate={{ opacity: 1, y: 0 }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground">
+              Crafting scalable web apps with exceptional user experiences.
+            </h1>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 1, y: 0 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="flex flex-col gap-6 mt-8"
           >
-            Documentation
-          </a>
+            <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-2xl">
+              I'm Abdalrahman, a Front-End Developer specializing in React.js, Next.js, and React-Native. I help businesses build responsive dynamic dashboards and solutions from idea to production.
+            </p>
+
+            {/* Stats Row */}
+            <div className="grid grid-cols-3 gap-4 py-8 border-y border-zinc-200 dark:border-zinc-800 mt-4">
+              <div className="flex flex-col gap-0.5">
+                <span className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">1.5+ yrs</span>
+                <span className="text-[11px] sm:text-xs uppercase tracking-wider text-muted-foreground font-bold">Experience</span>
+              </div>
+              <div className="flex flex-col gap-0.5 border-x border-zinc-200 dark:border-zinc-800 px-4 sm:px-8">
+                <span className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">2</span>
+                <span className="text-[11px] sm:text-xs uppercase tracking-wider text-muted-foreground font-bold">Companies</span>
+              </div>
+              <div className="flex flex-col gap-0.5 pl-2 sm:pl-4">
+                <span className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">{projects.length}+</span>
+                <span className="text-[11px] sm:text-xs uppercase tracking-wider text-muted-foreground font-bold">Projects</span>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex flex-wrap items-center gap-4 mt-2">
+              <Link
+                href="#about"
+                className="inline-flex h-12 items-center justify-center rounded-full bg-foreground text-background px-8 text-sm font-semibold shadow-lg transition-transform hover:scale-[1.02] active:scale-[0.98]"
+              >
+                See What I Do
+              </Link>
+              <a
+                href="/abdelrhamn_Frontend_React.pdf"
+                download="Abdelrahman_Mohamed_CV.pdf"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm px-8 text-sm font-semibold text-foreground shadow-sm transition-all hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+                </svg>
+                Download CV
+              </a>
+            </div>
+          </motion.div>
         </div>
+
+        <AboutSection />
+        <ExperienceSection />
+        <ProjectsSection />
       </main>
-    </div>
+    </>
   );
 }
+
+
+
+
+
